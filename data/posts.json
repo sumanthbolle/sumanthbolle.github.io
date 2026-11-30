@@ -1,5 +1,38 @@
 [
   {
+    "id": 147,
+    "title": "Buttondown\u2019s full PostgreSQL disk turned an email outage into a replay problem",
+    "excerpt": "Buttondown\u2019s November 23, 2026 email outage came from a simple storage limit, but the failure exposed a less obvious queueing bug: a provider\u2019s HTTP 500 was treated as an unhandled error instead of a retryable background-job failure. The incident lasted 4 hours and 14 minutes, and recovery required manual redrives.",
+    "readTime": "3 min read",
+    "category": "career",
+    "learningPath": "career",
+    "difficulty": "Advanced",
+    "forPersona": [
+      "Developers",
+      "Engineering managers",
+      "Students"
+    ],
+    "uniqueId": "daily-career-buttondown-s-full-postgresql-disk-turned-an-email-outage-int-1796040549179",
+    "date": "Nov 30, 2026",
+    "dateISO": "2026-11-30T12:09:09Z",
+    "daily": true,
+    "sources": [
+      {
+        "title": "Buttondown: Email sending delayed",
+        "url": "https://buttondown.com/blog/incident-0037"
+      },
+      {
+        "title": "Microsoft explains tech failures that triggered global outage",
+        "url": "https://www.seattletimes.com/business/microsoft/microsoft-explains-tech-failures-that-triggered-global-outage/"
+      },
+      {
+        "title": "Microsoft\u2019s historic cloud outage exposed an engineering \u201cfog of war\u201d",
+        "url": "https://arstechnica.com/gadgets/2026/11/microsofts-historic-cloud-outage-exposed-an-engineering-fog-of-war/"
+      }
+    ],
+    "content": "<h2>What happened</h2>\n<p>From 21:18 UTC on November 23 to 01:32 UTC on November 24, Buttondown could not send some broadcasts, automations, or draft previews. The affected newsletters used its in-house delivery service, named Espresso.</p>\n<p>Espresso\u2019s PostgreSQL database ran out of disk space and switched to read-only mode. Espresso records each outgoing message in the database before placing it on the delivery queue. Once PostgreSQL rejected writes, new send requests failed.</p>\n<p>The incident was not detected immediately. An automated missing-receipts checker paged engineering at 01:22 UTC, four hours after the database entered read-only mode. Engineers identified the full database at 01:25, started a PlanetScale storage upgrade at 01:31, and restored writes at 01:32.</p>\n<h2>The technical failure</h2>\n<p>The design makes the database write a gate for delivery. That is a reasonable consistency choice: the system can avoid queueing a message unless it has first recorded the send. It also means database storage is part of the delivery path, not just a reporting concern.</p>\n<p>When PostgreSQL entered read-only mode, Espresso returned HTTP 500 errors. Buttondown caught those responses, but classified them as an unhandled provider error instead of failing the background job. That distinction matters. A failed job can normally be retried, inspected, and counted. An unhandled provider error can leave the work in an ambiguous state.</p>\n<p>The postmortem does not describe data corruption or message loss. It describes delayed sends and a repair process that redrove broadcasts after storage was restored.</p>\n<pre><code class=\"language-text\">send request\n    -&gt; write outgoing message to PostgreSQL\n    -&gt; queue for delivery\n    -&gt; record delivery receipt</code></pre>\n<h2>Why recovery was harder than the fix</h2>\n<p>The storage expansion restored database writes, but it did not automatically replay every message that had been delayed. Buttondown triggered a repair at 01:36 for broadcasts published before 23:00 UTC. Engineers manually redrove missed automation sends and 60 smaller broadcasts, each with fewer than 10 recipients, between 01:48 and 01:59.</p>\n<p>A second repair at 03:58 handled the remaining broadcasts from the 23:00\u201301:32 window. The incident was marked resolved at 04:06. Draft previews still had to be sent again, according to the incident timeline.</p>\n<p>This is the surprising part for engineers: the root cause was ordinary capacity exhaustion, but the operational cost came from state recovery. Once a system accepts work across several stages, restoring the dependency does not prove which stages completed. The repair path needs durable identifiers, clear status transitions, and a safe replay rule.</p>\n<h2>What to change in an engineering system</h2>\n<p>Treat disk capacity as a production SLO for any database that sits on a request path. A warning at a fixed percentage is useful, but rate-based alerts are also needed: a database with 20% free space and a steep growth rate may be closer to failure than one with 5% free space and stable usage.</p>\n<p>Make background-job semantics explicit. A provider returning 500 after a failed write should usually produce a retryable job failure. If the write may have succeeded before the error, blindly retrying can duplicate work. Use an idempotency key or an application-level send ID so retries are safe.</p>\n<p>Finally, test recovery separately from normal delivery. The Buttondown incident required redriving work in time ranges and manually handling smaller broadcasts. That suggests a useful review question for any queue-backed service: can an engineer replay one item, one tenant, or one time window without writing a one-off script during an outage?</p>\n<ul>\n<li>Alert on storage headroom before the database becomes read-only.</li>\n<li>Classify dependency failures by retryability, not only by HTTP status.</li>\n<li>Keep a tested replay tool for every asynchronous workflow.</li>\n<li>Record enough state to distinguish accepted, queued, delivered, and unknown messages.</li>\n</ul>\n<h2>Takeaways</h2>\n<ul>\n<li>Alert on both database capacity and growth rate before storage exhaustion changes database behavior.</li>\n<li>Represent retryable provider failures as explicit background-job failures.</li>\n<li>Give every asynchronous workflow an idempotent replay path.</li>\n<li>Exercise recovery by item, tenant, and time window before production needs it.</li>\n</ul>\n<h2>Sources</h2>\n<ul>\n<li><a href=\"https://buttondown.com/blog/incident-0037\" target=\"_blank\" rel=\"noopener\">Buttondown: Email sending delayed</a> \u2014 buttondown.com</li>\n<li><a href=\"https://www.seattletimes.com/business/microsoft/microsoft-explains-tech-failures-that-triggered-global-outage/\" target=\"_blank\" rel=\"noopener\">Microsoft explains tech failures that triggered global outage</a> \u2014 seattletimes.com</li>\n<li><a href=\"https://arstechnica.com/gadgets/2026/11/microsofts-historic-cloud-outage-exposed-an-engineering-fog-of-war/\" target=\"_blank\" rel=\"noopener\">Microsoft\u2019s historic cloud outage exposed an engineering \u201cfog of war\u201d</a> \u2014 arstechnica.com</li>\n</ul>"
+  },
+  {
     "id": 146,
     "title": "Strands Decider v2 reports 82.1 on six text benchmarks",
     "excerpt": "AWS Strands Decider v2 is an open-weight decision model released during the past week. Its 31B variant reports an 82.1 average across six text benchmarks, up from 70.0 for the previous 26B-A4B version, and is available through the strands-decider package.",
