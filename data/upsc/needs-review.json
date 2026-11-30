@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T08:06:54Z",
-  "itemCount": 28,
+  "generatedAt": "2026-11-30T12:26:35Z",
+  "itemCount": 29,
   "items": [
     {
       "anchor": "GS3.8 Internal security: external state and non-state actors; GS3.7 Disaster and disaster management",
@@ -3450,6 +3450,230 @@
         "flagged_claims": [
           "Verification was unavailable; retry before publishing"
         ]
+      }
+    },
+    {
+      "anchor": "GS2.5 Governance: transparency, accountability, e-governance, citizen charters; GS2.6 Welfare scheme",
+      "checkedAt": "2026-11-30T12:26:35Z",
+      "codes": [
+        "GS2.5",
+        "GS2.6",
+        "GS3.6"
+      ],
+      "error": "",
+      "issue": {
+        "body": "Primary enrichment for `src_ea0d125d47b0ba713e7db3c4519cbb147fc51fb42f38564cf1f62580cd07f3c9` was held out of the publish path.\n\n- **agrees:** False\n- **confidence:** 0.98\n- **checked at:** 2026-11-30T12:26:35Z\n\nFlagged claims:\n- The proposed GS2.6 welfare-scheme code is a wrong syllabus tag: the UPSC website redesign is not a welfare scheme or evidence about welfare-scheme performance.\n- The recall card says the website uses “UX4G-based accessibility tools,” but the PIB extract says the tools are based on UX4G; it does not establish UX4G as a base platform for the whole website.\n- The note labels the feature “AI-powered translation into 22 Indian languages” as established, while the supplied release’s body specifically establishes BHASHINI-enabled translation into 22 languages, not the AI characterization independent\n\nInspect `data/upsc/needs-review.json`. The official source record stays visible.",
+        "labels": [
+          "upsc-needs-review"
+        ],
+        "sourceId": "src_ea0d125d47b0ba713e7db3c4519cbb147fc51fb42f38564cf1f62580cd07f3c9",
+        "title": "Needs review: src_ea0d125d47b0ba713e7db3c4519cbb147fc51fb42f38564cf1f62580cd07f3c9 verification disagreed"
+      },
+      "note": {
+        "anchor": "GS2.5 Governance: transparency, accountability, e-governance, citizen charters; GS2.6 Welfare scheme",
+        "argumentsAgainst": [
+          "AI translation may not always preserve the precision of examination-related legal or procedural language; human-quality assurance remains necessary.",
+          "A redesigned interface cannot by itself resolve connectivity, device-access, digital-literacy or document-accessibility barriers.",
+          "Integrated document viewing may improve control over official files, but users still need dependable download, archival and offline-access options."
+        ],
+        "argumentsFor": [
+          "Multilingual access can reduce language-related barriers in accessing examination notifications and results.",
+          "Accessibility tools can improve usability for persons with disabilities.",
+          "A common bilingual content-management system can reduce duplication between Hindi and English versions.",
+          "Search, filtering, caching and content-delivery infrastructure can make official information easier and faster to locate."
+        ],
+        "background": [
+          "The Press Information Bureau record reports that UPSC launched a revamped official website on 30 November 2026.",
+          "The reported redesign combines multilingual delivery, accessibility features, search, document viewing, performance improvements and security controls on one platform.",
+          "The institutional mechanism is digital public-service delivery: an examination body publishes authoritative information through a single official interface, while language and accessibility features seek to widen effective access."
+        ],
+        "codes": [
+          "GS2.5",
+          "GS2.6",
+          "GS3.6"
+        ],
+        "editorialStatus": "draft",
+        "id": "note_ea0d125d47b0ba713e7db3c4519cbb147fc51fb42f38564cf1f62580cd07f3c9",
+        "indiaImplications": [
+          "Supports more inclusive access to public examination information, particularly for users who prefer Indian-language interfaces or require accessibility adjustments.",
+          "Illustrates how e-governance can combine service design, language technology, accessibility and cybersecurity rather than treating digitisation as mere website publication.",
+          "May strengthen the official-information chain by directing candidates to the Commission’s website for authentic notifications, results and examination information.",
+          "Creates an implementation responsibility: translated and accessible content must remain accurate, updated and usable across devices and connectivity conditions."
+        ],
+        "mainsPractice": [
+          {
+            "bodyDimensions": [
+              "Democratic access to public information",
+              "Multilingual governance and inclusion",
+              "Accessibility for persons with disabilities",
+              "Cybersecurity and backend isolation"
+            ],
+            "conclusionPrompt": "Conclude with a balanced framework for inclusive, secure and reliable digital public-service delivery.",
+            "counterPosition": "Digitisation can widen access only when language technology, accessibility design, content accuracy, connectivity and assisted alternatives operate together.",
+            "diagramSuggestion": "Citizen needs → accessible multilingual interface → authenticated content management → secure delivery → feedback and accountability",
+            "directive": "discuss",
+            "introChoices": [
+              "A public examination website is a governance interface, not merely an information repository.",
+              "The UPSC redesign links inclusion, language technology and secure digital administration."
+            ],
+            "marks": 15,
+            "skeleton": [
+              "A public examination website is a governance interface, not merely an information repository.",
+              "The UPSC redesign links inclusion, language technology and secure digital administration.",
+              "Democratic access to public information",
+              "Multilingual governance and inclusion",
+              "Accessibility for persons with disabilities",
+              "Cybersecurity and backend isolation",
+              "Digitisation can widen access only when language technology, accessibility design, content accuracy, connectivity and assisted alternatives operate together.",
+              "Conclude with a balanced framework for inclusive, secure and reliable digital public-service delivery."
+            ],
+            "stem": "Discuss how a multilingual and accessibility-oriented redesign of an examination authority’s website can advance inclusive e-governance while creating new accountability requirements.",
+            "timeMinutes": 11,
+            "wordBudget": 250
+          },
+          {
+            "bodyDimensions": [
+              "Explain how search and filtering reduce information-friction",
+              "Apply the inclusion lens to language and disability",
+              "Assess security and content-management choices",
+              "Identify limitations and safeguards"
+            ],
+            "conclusionPrompt": "Suggest how digital inclusion can be institutionalised without compromising authenticity or usability.",
+            "counterPosition": "Faster and more technically advanced delivery does not automatically equal equitable access.",
+            "diagramSuggestion": "Access barriers → design intervention → governance gain → residual risk → safeguard",
+            "directive": "examine",
+            "introChoices": [
+              "Inclusive e-governance requires attention to both who receives information and whether they can use it.",
+              "Website architecture can influence fairness in access to state services."
+            ],
+            "marks": 10,
+            "skeleton": [
+              "Inclusive e-governance requires attention to both who receives information and whether they can use it.",
+              "Website architecture can influence fairness in access to state services.",
+              "Explain how search and filtering reduce information-friction",
+              "Apply the inclusion lens to language and disability",
+              "Assess security and content-management choices",
+              "Identify limitations and safeguards",
+              "Faster and more technically advanced delivery does not automatically equal equitable access.",
+              "Suggest how digital inclusion can be institutionalised without compromising authenticity or usability."
+            ],
+            "stem": "Examine the governance value of integrating multilingual translation, accessibility tools and secure content management in a public authority’s website.",
+            "timeMinutes": 7,
+            "wordBudget": 150
+          }
+        ],
+        "officialFacts": [
+          {
+            "evidenceLocator": "officialSummary",
+            "evidenceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2343792",
+            "text": "The Union Public Service Commission (UPSC) has launched its revamped official website, www.upsc.gov.in.",
+            "verification": "needs-review"
+          }
+        ],
+        "papers": [
+          "GS2",
+          "GS3"
+        ],
+        "pocketRead": {
+          "example": {
+            "heading": "Illustration: a hypothetical candidate",
+            "text": "If a candidate needs adjustable text size and prefers to read an examination notification in an Indian language, the reported features could make the official information easier to locate and use. This is a hypothetical illustration, not a reported user outcome."
+          },
+          "excerpt": "UPSC’s reported website redesign combines multilingual access, accessibility tools, search, document viewing, performance improvements and security controls.",
+          "question": {
+            "answer": "It can reduce language and interface barriers while improving the discoverability of authentic examination information; however, translation accuracy, connectivity and continuing accessibility compliance still require oversight.",
+            "prompt": "How can the reported UPSC website redesign advance inclusive e-governance, and what limitation should administrators address?"
+          },
+          "sections": [
+            {
+              "heading": "A broader access interface",
+              "paragraphs": [
+                "The Press Information Bureau record reports that UPSC launched its revamped official website on 30 November 2026. The redesign is presented as more accessible, secure, multilingual and faster. Its reported features include AI-powered translation through BHASHINI into 22 Indian languages, adjustable font sizes, high-contrast mode and an accessibility panel.",
+                "The practical mechanism is to reduce friction between candidates and official examination information. Search and dynamic filtering can help users locate examinations, notifications and results, while a unified Hindi-English platform can reduce the need to navigate separate sites."
+              ]
+            },
+            {
+              "heading": "Technology with governance duties",
+              "paragraphs": [
+                "The release also reports an integrated document viewer, server-side rendering, caching, NIC’s content-delivery network and a headless architecture in which the content-management system is isolated from the public internet and accessible within UPSC through NICNET. These choices link user convenience with protection of the publishing backend.",
+                "The redesign should not be mistaken for a complete solution to digital exclusion. AI translation can require quality checks, accessibility features need continuing testing, and users may still face device, connectivity or digital-literacy barriers. The release advises candidates and citizens to rely on the official UPSC website for authentic information."
+              ]
+            }
+          ],
+          "title": "UPSC redesigns website for multilingual and accessible examination information"
+        },
+        "prelimsTraps": [
+          {
+            "correct": true,
+            "explanation": "The official record states that BHASHINI integration enables translation of website content into 22 Indian languages.",
+            "statement": "The revamped UPSC website incorporates BHASHINI-based translation into 22 Indian languages."
+          },
+          {
+            "correct": true,
+            "explanation": "The record identifies adjustable font sizes, high-contrast mode and a dedicated accessibility panel as features based on UX4G.",
+            "statement": "The website includes accessibility tools intended to facilitate access for persons with disabilities."
+          },
+          {
+            "correct": false,
+            "explanation": "The record states that documents are automatically displayed in the language selected by the user; it does not say that all content is originally authored in every language.",
+            "statement": "The redesign means every UPSC document is independently authored in all 22 Indian languages."
+          },
+          {
+            "correct": false,
+            "explanation": "The release reports a security audit clearance before launch, but that does not establish immunity from all future cyber risks.",
+            "statement": "Security-audit clearance guarantees that the website cannot face future cyber incidents."
+          }
+        ],
+        "priority": 70,
+        "priorityBand": "strong",
+        "priorityParts": {
+          "anchorFrequency": 82,
+          "debateStrength": 75,
+          "officialWeight": 95,
+          "recencyGap": 20
+        },
+        "priorityProvisional": true,
+        "priorityTreatment": "Full note, all five revisions.",
+        "publishedAt": "2026-11-30T12:26:35Z",
+        "publisherId": "pib",
+        "publisherName": "Press Information Bureau",
+        "recallCard": "UPSC’s 30 November 2026 website redesign uses BHASHINI for 22-language translation, UX4G-based accessibility tools, unified Hindi-English management, search, document viewing, performance upgrades and a secured backend. Its governance value is wider access to authentic examination information; its limits include translation accuracy, accessibility maintenance and digital exclusion.",
+        "reusableAnchors": [],
+        "sourceContentHash": "2759a8c7780f2341fcbd36f816798c3efc6117803d0abd45fe55b1a4c83232db",
+        "sourceId": "src_ea0d125d47b0ba713e7db3c4519cbb147fc51fb42f38564cf1f62580cd07f3c9",
+        "sourceTitle": "UPSC Launches Revamped Website with AI-Powered Translation into 22 Indian Languages and Accessibility Tools",
+        "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2343792",
+        "staticDefinition": "E-governance is the use of information and communication technologies by public institutions to deliver information and services, improve accessibility and strengthen interaction with citizens. In this case, the UPSC website functions as a digital access point for examination information; inclusive design extends the i",
+        "use": "Use as an example of inclusive e-governance, multilingual public communication, accessibility by design, secure digital architecture, citizen-centric service delivery and the need to bridge the digital divide.",
+        "wayForward": [
+          "Undertake continuing accessibility and usability testing with persons with different disabilities.",
+          "Maintain human quality assurance for AI-generated translations and examination terminology.",
+          "Provide clear update timestamps, correction mechanisms and authentication cues for notifications and results.",
+          "Retain assisted and alternative access channels for users facing connectivity, device or digital-literacy barriers."
+        ],
+        "whyInNews": "The Union Public Service Commission launched a revamped official website on 30 November 2026. The reported redesign uses BHASHINI for translation into 22 Indian languages and adds accessibility tools, unified bilingual content management, search, document viewing, performance improvements and security controls. It is i"
+      },
+      "sourceId": "src_ea0d125d47b0ba713e7db3c4519cbb147fc51fb42f38564cf1f62580cd07f3c9",
+      "status": "disagreed",
+      "verification": {
+        "advisory_notes": [
+          "The note’s publication date is supported by the PIB release, but the supplied document is future-dated relative to many current exam contexts; confirm relevance before reuse.",
+          "The source confirms translation into 22 Indian languages, but does not establish that every translation is AI-generated; retain the official wording or qualify “AI-powered.”",
+          "“Secure digital architecture” is supported descriptively, but claims about improved authenticity, stronger information chains, or citizen-centric outcomes are analytical expectations, not demonstrated results.",
+          "The proposed GS2.6 welfare-scheme tag is weak because the example concerns examination-information access, not a welfare scheme or welfare-scheme performance.",
+          "GS3.6 is defensible only as a secondary technology/cybersecurity linkage; GS2 governance and e-governance are the primary anchors.",
+          "“Reduce duplication” between Hindi and English versions is a plausible mechanism of a common CMS, but the release does not demonstrate that duplication was actually reduced.",
+          "The pocketRead’s “protection of the publishing backend” reasonably interprets backend isolation, but should be framed as an intended security benefit rather than a measured outcome.",
+          "The hypothetical candidate example is correctly labelled, and the applied-question answer appropriately presents translation accuracy, connectivity and accessibility maintenance as limitations."
+        ],
+        "agrees": false,
+        "confidence": 0.98,
+        "flagged_claims": [
+          "The proposed GS2.6 welfare-scheme code is a wrong syllabus tag: the UPSC website redesign is not a welfare scheme or evidence about welfare-scheme performance.",
+          "The recall card says the website uses “UX4G-based accessibility tools,” but the PIB extract says the tools are based on UX4G; it does not establish UX4G as a base platform for the whole website.",
+          "The note labels the feature “AI-powered translation into 22 Indian languages” as established, while the supplied release’s body specifically establishes BHASHINI-enabled translation into 22 languages, not the AI characterization independent"
+        ],
+        "verificationVersion": 2
       }
     },
     {
