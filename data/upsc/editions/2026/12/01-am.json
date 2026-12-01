@@ -50,7 +50,7 @@
         "src_ef7373d6665b3ac8bc6bd7b785c519dc144c0287501a8fd4c5c1d23b5869f81d"
       ],
       "score": 68,
-      "title": "Telangana’s economic growth strategy and global investment promotion"
+      "title": "Telangana’s economic growth strategy and investment climate"
     },
     {
       "band": "must",
@@ -236,21 +236,10 @@
       "id": "9a5dce962a9f5af7",
       "recordIds": [],
       "score": 63,
-      "title": "Delimitation Bills debate and political developments ahead of Lok Sabha vote"
+      "title": "Delimitation Bills debate and political developments in Kerala and Parliament"
     },
     {
-      "band": "useful",
-      "discovery": [],
-      "firstSeen": "2026-12-01T03:14:19Z",
-      "id": "783ec11067b9708c",
-      "recordIds": [
-        "src_51b80fd98517e91dd3a98bc7c676e3c011337d6851f6b9e1ba3b9267d2357177"
-      ],
-      "score": 50,
-      "title": "NHRC takes suo motu cognizance of ragging and torture case in Ghaziabad hospital"
-    },
-    {
-      "band": "useful",
+      "band": "must",
       "discovery": [
         {
           "feedId": "hindu-national",
@@ -265,10 +254,21 @@
       "id": "9f3554086166960a",
       "recordIds": [],
       "score": 48,
-      "title": "NIMHANS study finds safety gaps in mental health AI chatbots"
+      "title": "NIMHANS study reveals safety gaps in mental health AI chatbots"
+    },
+    {
+      "band": "useful",
+      "discovery": [],
+      "firstSeen": "2026-12-01T05:50:18Z",
+      "id": "7057db3294c14fb2",
+      "recordIds": [
+        "src_1ac04ad4e593bc5fa4635c506b667161b316b07eb2f2cfbc83dde4089bbf9335"
+      ],
+      "score": 39,
+      "title": "RBI announces premature redemption price for Sovereign Gold Bond 2021-22 Series II"
     }
   ],
-  "closedAt": "2026-12-01T03:14:19Z",
+  "closedAt": "2026-12-01T05:50:18Z",
   "date": "2026-12-01",
   "editor": "llm",
   "editorReason": "",
@@ -317,6 +317,11 @@
       "code": "GS3.1",
       "line": "The IIP growth of 13.2% in October 2026 was driven largely by a statistical low base effect from the previous year's contraction.",
       "noteId": "2026-12-01-am-51eacfc9a9"
+    },
+    {
+      "code": "GS2.7",
+      "line": "The NHRC intervened suo motu in a serious ragging case involving hospitalization, demanding reports from state authorities to uphold human rights.",
+      "noteId": "2026-12-01-am-783ec11067"
     }
   ],
   "held": [
@@ -325,7 +330,14 @@
       "reasons": [
         "banned:landscape"
       ],
-      "topic": "Delimitation Bills debate and political developments ahead of Lok Sabha vote"
+      "topic": "Delimitation Bills debate and political developments in Kerala and Parliament"
+    },
+    {
+      "fingerprint": "9f3554086166960a",
+      "reasons": [
+        "banned:underscores"
+      ],
+      "topic": "NIMHANS study reveals safety gaps in mental health AI chatbots"
     }
   ],
   "id": "2026-12-01-am",
@@ -336,7 +348,8 @@
     "2026-12-01-am-74b3917184",
     "2026-12-01-am-59613c69ee",
     "2026-12-01-am-07daa3790a",
-    "2026-12-01-am-51eacfc9a9"
+    "2026-12-01-am-51eacfc9a9",
+    "2026-12-01-am-783ec11067"
   ],
   "notes": {
     "2026-12-01-am-07bff2d727": {
@@ -1245,6 +1258,166 @@
         "text": "The Reserve Bank of India released the monthly data on India’s international trade in services for October 2026 on November 30, 2026."
       }
     },
+    "2026-12-01-am-783ec11067": {
+      "anchor": "Constitutional and statutory bodies",
+      "back2basics": {
+        "concept": "Suo Motu Cognizance by NHRC",
+        "patternId": "Constitutional and statutory bodies",
+        "text": "Suo motu cognizance is when the NHRC takes notice of a matter on its own, without a formal complaint, usually based on media reports or other information. The NHRC is a statutory body responsible for protecting human rights in India and can issue notices to government authorities to investigate and report on alleged violations."
+      },
+      "band": "must",
+      "codes": [
+        "GS2.7",
+        "GS2.6",
+        "GS2.3"
+      ],
+      "deck": "The National Human Rights Commission (NHRC) has taken suo motu cognizance of a case where a first-year MBA student was hospitalized in ICU for four days after ragging and torture by fellow students in Ghaziabad, Uttar Pradesh. This highlights the NHRC's role in protecting human rights and ensuring institutional accountability in educational settings.",
+      "editor": {
+        "mainsAngle": "Human rights and institutional accountability in India.",
+        "prelimsAngle": "Role of NHRC and suo motu cognizance.",
+        "why": "Involves human rights protection and institutional response to ragging and torture in educational institutions."
+      },
+      "fingerprint": "783ec11067b9708c",
+      "id": "2026-12-01-am-783ec11067",
+      "keyNumbers": [
+        {
+          "figure": "four days",
+          "meaning": "Duration the MBA student was admitted in ICU following ragging",
+          "source": 1
+        },
+        {
+          "figure": "two weeks",
+          "meaning": "Time given by NHRC to state authorities to submit detailed reports",
+          "source": 1
+        }
+      ],
+      "kind": "news",
+      "misconception": "The NHRC taking suo motu cognizance does not mean it replaces police investigation but complements it by ensuring human rights are protected.",
+      "oneLine": "The NHRC intervened suo motu in a serious ragging case involving hospitalization, demanding reports from state authorities to uphold human rights.",
+      "papers": [
+        "GS2"
+      ],
+      "practice": {
+        "faq": [
+          {
+            "a": "It is when the NHRC takes notice of a matter on its own, without a formal complaint.",
+            "q": "What is suo motu cognizance by the NHRC?"
+          },
+          {
+            "a": "The student was admitted to the ICU for four days.",
+            "q": "How long was the MBA student hospitalized after the ragging incident?"
+          },
+          {
+            "a": "The NHRC issued notices to the State Principal Secretary and Ghaziabad Police Commissioner for detailed reports within two weeks.",
+            "q": "What action did the NHRC take after learning about the ragging incident?"
+          }
+        ],
+        "mains": {
+          "demand": "Analyze how the NHRC intervenes in cases of human rights violations in educational settings and its impact on institutional accountability.",
+          "directive": "Examine",
+          "marks": 15,
+          "question": "Examine the role of the National Human Rights Commission in addressing human rights violations in educational institutions, with reference to the recent ragging incident in Ghaziabad.",
+          "structure": {
+            "body": [
+              "Explain the concept of suo motu cognizance and its significance in proactive human rights protection.",
+              "Discuss the NHRC's intervention in the Ghaziabad ragging case, including issuing notices to state authorities.",
+              "Analyze the importance of such interventions in ensuring accountability and safeguarding student rights."
+            ],
+            "conclusion": "The NHRC's role in addressing ragging incidents strengthens institutional accountability and promotes human rights in education.",
+            "intro": "The NHRC is a statutory body mandated to protect human rights in India, including in educational institutions."
+          }
+        },
+        "mcq": {
+          "answer": 0,
+          "options": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "stem": "Consider the following statements regarding the NHRC's action on the Ghaziabad ragging incident:\n1. The NHRC took suo motu cognizance and issued notices to state authorities.\n2. The NHRC replaced the police investigation by taking direct control of the case.",
+          "trap": "Statement 2 is incorrect because the NHRC does not replace police investigations but ensures accountability and human rights protection."
+        }
+      },
+      "priority": 50,
+      "publishedAt": "2026-12-01T05:50:18Z",
+      "readTime": 2,
+      "recordIds": [
+        "src_51b80fd98517e91dd3a98bc7c676e3c011337d6851f6b9e1ba3b9267d2357177"
+      ],
+      "sections": [
+        {
+          "body": [
+            {
+              "label": "Incident details",
+              "text": "A first-year MBA student was tortured by fellow students in Ghaziabad, Uttar Pradesh, leading to him fainting in the university hostel and being admitted to the hospital ICU for four days."
+            },
+            {
+              "label": "Allegations by family",
+              "text": "The student's father alleged severe bullying and claimed that the police removed the word 'ragging' from the complaint."
+            }
+          ],
+          "heading": "What happened in the Ghaziabad ragging incident?",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "body": [
+            {
+              "label": "Suo motu cognizance",
+              "text": "The NHRC took suo motu cognizance of the media report, recognizing the potential human rights violations involved."
+            },
+            {
+              "label": "Notices issued",
+              "text": "The NHRC issued notices to the State Principal Secretary of the Department of Higher Education and the Ghaziabad Police Commissioner, requesting detailed reports within two weeks."
+            }
+          ],
+          "heading": "How did the NHRC respond to the incident?",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "body": [
+            {
+              "label": "Human rights protection",
+              "text": "The incident raises serious concerns about the safety and rights of students in educational institutions."
+            },
+            {
+              "label": "Institutional accountability",
+              "text": "The NHRC's intervention exemplifies the role of statutory bodies in ensuring accountability of state authorities and law enforcement in cases of ragging and torture."
+            }
+          ],
+          "heading": "Why does this matter for human rights and governance?",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "slug": "2026-12-01-nhrc-takes-suo-motu-cognizance-of-ragging-incident-in-ghaziabad-hospit-783ec1",
+      "sources": [
+        {
+          "date": "2026-11-30",
+          "kind": "official",
+          "n": 1,
+          "publisher": "Press Information Bureau",
+          "title": "NHRC, India takes suo motu cognizance of the reported hospitalisation of an MBA student to a hospital ICU for four days following ragging and torture by fellow students in Ghaziabad, Uttar Pradesh",
+          "url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2343919"
+        }
+      ],
+      "subject": "GS2",
+      "title": "NHRC Takes Suo Motu Cognizance of Ragging Incident in Ghaziabad Hospital",
+      "topicTitle": "NHRC takes suo motu cognizance of ragging incident in Ghaziabad hospital",
+      "updates": [],
+      "wayForward": [],
+      "whyInNews": {
+        "sources": [
+          1
+        ],
+        "text": "On 30th November 2026, the NHRC took suo motu cognizance of media reports about a ragging incident leading to hospitalization of an MBA student in Ghaziabad, Uttar Pradesh."
+      }
+    },
     "2026-12-01-am-9597d6b89c": {
       "anchor": "Industrial policy and manufacturing",
       "back2basics": {
@@ -2028,6 +2201,17 @@
         "publisher": "Press Information Bureau",
         "title": "NHRC, India takes suo motu cognizance of the reported hospitalisation of an MBA student to a hospital ICU for four days following ragging and torture by fellow students in Ghaziabad, Uttar Pradesh",
         "url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2343919"
+      }
+    },
+    {
+      "code": "GS2.6",
+      "fact": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series II due on December 01, 2026",
+      "id": "qf-src_1ac04ad4e593bc5fa4635c506b667161b316b07eb2f2cfbc83dde4089bbf9335",
+      "source": {
+        "kind": "official",
+        "publisher": "Reserve Bank of India",
+        "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series II due on December 01, 2026",
+        "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64084"
       }
     }
   ],
