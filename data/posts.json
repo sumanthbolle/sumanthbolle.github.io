@@ -1,5 +1,92 @@
 [
   {
+    "id": 150,
+    "title": "Eight Llama-70B replicas beat one tensor-parallel group in burst tests",
+    "excerpt": "A December 2, 2026 Snowflake AI Research benchmark found that eight independent Llama-70B replicas beat one eight-GPU tensor-parallel group under bursty coding traffic. The replica layout delivered 48% higher peak throughput and 66% lower median time to first token on the same eight H200 GPUs.",
+    "readTime": "3 min read",
+    "category": "ai",
+    "learningPath": "ai",
+    "difficulty": "Intermediate",
+    "forPersona": [
+      "Developers",
+      "Architects",
+      "Tech leads"
+    ],
+    "uniqueId": "daily-ai-eight-llama-70b-replicas-beat-one-tensor-parallel-group-in-b-1796468677330",
+    "date": "Dec 5, 2026",
+    "dateISO": "2026-12-05T11:04:37Z",
+    "daily": true,
+    "sources": [
+      {
+        "title": "Why adding GPUs doesn\u2019t always make LLM inference faster \u2014 Parasail",
+        "url": "https://www.parasail.io/blog/adding-gpus-llm-inference"
+      },
+      {
+        "title": "What Is LLM Inference? Latency, Cost, and Where a Gateway Fits \u2014 Maxim",
+        "url": "https://www.getmaxim.ai/articles/llm-inference/"
+      }
+    ],
+    "content": "<h2>What happened</h2>\n<p>Snowflake AI Research compared tensor parallelism and data parallelism for Llama-70B on eight NVIDIA H200 GPUs. The test used FP8 precision, vLLM 0.9.2, NVLink between GPUs, mixed coding requests, and simulated traffic bursts.</p>\n<p>The tensor-parallel configuration ran one model copy across all eight GPUs. The data-parallel configuration ran eight independent one-GPU replicas. Both configurations used the same hardware budget and served the same workload.</p>\n<p>The tensor-parallel group reached 51,162 combined tokens per second. The eight-replica configuration reached 75,535 tokens per second. Median time to first token fell from 3,930 ms to 1,355 ms, while median time per output token changed only from 85 ms to 83 ms.</p>\n<h2>Why replicas helped</h2>\n<p>Tensor parallelism splits each model layer across GPUs. Every generated token requires coordination across the tensor-parallel group. This can make request startup sensitive to synchronization and network traffic, even when the GPUs use NVLink.</p>\n<p>Data parallelism keeps each model copy local to one GPU. A router assigns each request to a replica. Requests can queue independently, so a burst does not wait behind one shared generation queue. The result mainly improved first-token latency and aggregate throughput; decode speed per generated token was nearly unchanged.</p>\n<p>The benchmark does not show that data parallelism always beats tensor parallelism. A 70B model in FP8 fit in the tested H200 configuration, which made one-GPU replicas possible. Larger models, higher precision, or longer context windows may require tensor parallelism because one GPU cannot hold the weights and KV cache.</p>\n<h2>The catch</h2>\n<p>The result applies to a particular workload and serving stack: Llama-70B, FP8, vLLM 0.9.2, eight H200 GPUs, NVLink, and bursty coding traffic. It does not provide a general capacity multiplier for every model or request distribution.</p>\n<p>Replicas also duplicate model weights. That uses more aggregate memory than a single tensor-parallel copy, and each replica needs its own KV cache. A router must balance requests, handle replica health, and avoid sending long-context requests to an already full worker.</p>\n<p>The largest improvement was in time to first token, not per-token decode latency. If the application has steady traffic and already meets its first-token target, the extra replicas may add cost without improving user-visible performance. Measure queueing, TTFT, TPOT, throughput, GPU memory, and idle capacity together.</p>\n<h2>How to apply it</h2>\n<p>Run two controlled vLLM tests before changing the deployment: one tensor-parallel group and multiple data-parallel replicas. Keep model revision, precision, prompt mix, maximum context, output limit, GPU type, and traffic trace fixed.</p>\n<p>Use burst replay rather than only average requests per second. Record p50 and p95 TTFT, TPOT, end-to-end latency, completed tokens per second, rejected requests, GPU memory, and cost per completed request. Include idle time in the cost calculation.</p>\n<p>A practical first deployment is one replica per GPU when the model fits and the workload has bursts or many independent requests. Keep tensor parallelism for models that do not fit on one GPU, requests that need large shared-memory capacity, or workloads where cross-request routing would add more overhead than it removes.</p>\n<pre><code class=\"language-python\"># Sketch: route each request to the least-loaded replica\nreplicas = [worker_0, worker_1, worker_2, worker_3]\n\nasync def generate(request):\n    worker = min(replicas, key=lambda w: w.active_tokens)\n    return await worker.generate(request)</code></pre>\n<h2>Takeaways</h2>\n<ul>\n<li>Benchmark data-parallel replicas against tensor parallelism on the same GPUs and traffic trace.</li>\n<li>Use replicas when the model fits on one GPU and bursty traffic drives TTFT.</li>\n<li>Track TPOT separately from TTFT; replicas may improve queueing without changing decode speed.</li>\n<li>Include duplicated weights, KV-cache memory, routing, and idle capacity in the cost model.</li>\n</ul>\n<h2>Sources</h2>\n<ul>\n<li><a href=\"https://www.parasail.io/blog/adding-gpus-llm-inference\" target=\"_blank\" rel=\"noopener\">Why adding GPUs doesn\u2019t always make LLM inference faster \u2014 Parasail</a> \u2014 parasail.io</li>\n<li><a href=\"https://www.getmaxim.ai/articles/llm-inference/\" target=\"_blank\" rel=\"noopener\">What Is LLM Inference? Latency, Cost, and Where a Gateway Fits \u2014 Maxim</a> \u2014 getmaxim.ai</li>\n</ul>"
+  },
+  {
+    "id": 151,
+    "title": "Hanko Cloud\u2019s 49-Minute Latency Incident Exposed Missing Indexes",
+    "excerpt": "Hanko Cloud\u2019s November 30 incident came from two PostgreSQL queries that used sequential scans because emails.user_id had no index. The outage lasted 49 minutes; adding six indexes reduced database CPU load and exposed a repeatable schema-review gap.",
+    "readTime": "2 min read",
+    "category": "architecture",
+    "learningPath": "architecture",
+    "difficulty": "Intermediate",
+    "forPersona": [
+      "Developers",
+      "Architects",
+      "Engineering managers"
+    ],
+    "uniqueId": "daily-architecture-hanko-cloud-s-49-minute-latency-incident-exposed-missing-ind-1796468687713",
+    "date": "Dec 5, 2026",
+    "dateISO": "2026-12-05T11:04:47Z",
+    "daily": true,
+    "sources": [
+      {
+        "title": "Hanko Cloud incident postmortem for November 30, 2026",
+        "url": "https://www.hanko.io/blog/hanko-cloud-incident-postmortem-for-november-30-2026"
+      },
+      {
+        "title": "Postmortem: Object Storage Outage, November 30 to December 2, 2026",
+        "url": "https://sliplane.io/blog/object-storage-outage-postmortem"
+      }
+    ],
+    "content": "<h2>What happened</h2>\n<p>On November 30, 2026, from 13:58 to 14:47 UTC, Hanko Cloud requests that loaded user data took longer than usual. The customer-facing symptom was elevated latency, not data loss.</p>\n<p>The affected code loaded a full user and then fetched related records. Two queries searched <code>emails</code> and <code>webauthn_credentials</code> with <code>WHERE user_id IN (...)</code>. PostgreSQL chose sequential scans. When traffic rose above normal, those scans consumed enough database CPU to become the main contributors to load.</p>\n<h2>The root cause was a missing access path</h2>\n<p>The schema did not have an index on <code>emails.user_id</code>. Hanko\u2019s postmortem also identifies the corresponding lookup on <code>webauthn_credentials</code> as part of the incident path. The query shape was expected, but the schema did not support it at the volume produced by higher traffic.</p>\n<p>This is a useful distinction: the incident was not caused by an unusual query or a new database feature. A normal read path depended on scans. The system operated acceptably until traffic made the scan cost visible at the database level.</p>\n<pre><code class=\"language-sql\">SELECT ...\nFROM emails\nWHERE user_id IN (...);</code></pre>\n<h2>The fix and the catch</h2>\n<p>On December 1 at 09:41 UTC, Hanko deployed a PostgreSQL migration that added six indexes. Two indexes covered the queries behind the incident. Four more covered related lookups found during the review. Database CPU utilization dropped sharply after the deployment and stayed lower for the rest of the reported period.</p>\n<p>The migration built the indexes without <code>CONCURRENTLY</code>. Hanko warns that writes to each affected table may pause while an index is built. That trade-off is acceptable only when the tables, traffic pattern, lock behavior, and maintenance window are understood. For production tables that must remain writable, teams should evaluate concurrent index creation and its operational constraints instead of copying this migration unchanged.</p>\n<ul>\n<li>List every column used to join or filter related records on high-volume read paths.</li>\n<li>Run representative query plans at expected peak traffic, not only against a small development dataset.</li>\n<li>Treat missing indexes as a review finding even when current latency looks healthy.</li>\n</ul>\n<h2>What other teams can copy</h2>\n<p>Start with the complete read path, not just the query named in an alert. Hanko found four additional index candidates after tracing the same user-loading flow. This turns an incident fix into a bounded schema audit rather than a single reactive change.</p>\n<p>Add alerts for elevated API latency and database CPU, as Hanko plans to do. Pair those alerts with query-plan checks in staging or a production-like environment. The goal is to detect a scan-heavy path before traffic turns it into an outage.</p>\n<p>When adding indexes, verify the migration\u2019s lock behavior. Record whether the operation is concurrent, how long it takes, and whether writes can pause. Then test the expected plan after deployment.</p>\n<h2>Takeaways</h2>\n<ul>\n<li>Audit indexes for every filter and join in high-volume read paths.</li>\n<li>Check query plans with production-like row counts and peak traffic assumptions.</li>\n<li>Review all related lookups after fixing the query that triggered an incident.</li>\n<li>Choose concurrent or non-concurrent index builds based on lock and write-pause requirements.</li>\n</ul>\n<h2>Sources</h2>\n<ul>\n<li><a href=\"https://www.hanko.io/blog/hanko-cloud-incident-postmortem-for-november-30-2026\" target=\"_blank\" rel=\"noopener\">Hanko Cloud incident postmortem for November 30, 2026</a> \u2014 hanko.io</li>\n<li><a href=\"https://sliplane.io/blog/object-storage-outage-postmortem\" target=\"_blank\" rel=\"noopener\">Postmortem: Object Storage Outage, November 30 to December 2, 2026</a> \u2014 sliplane.io</li>\n</ul>"
+  },
+  {
+    "id": 152,
+    "title": "incident.io\u2019s side quest freed 10% of its database",
+    "excerpt": "A December 1, 2026 incident.io changelog describes a database cleanup that freed 10% of its database. The result came from removing stale data and changing retention behavior, showing how operational tooling can expose storage waste that ordinary capacity graphs hide.",
+    "readTime": "2 min read",
+    "category": "career",
+    "learningPath": "career",
+    "difficulty": "Advanced",
+    "forPersona": [
+      "Developers",
+      "Engineering managers",
+      "Students"
+    ],
+    "uniqueId": "daily-career-incident-io-s-side-quest-freed-10-of-its-database-1796468694215",
+    "date": "Dec 5, 2026",
+    "dateISO": "2026-12-05T11:04:54Z",
+    "daily": true,
+    "sources": [
+      {
+        "title": "Run the incident.io agent in your workflows",
+        "url": "https://incident.io/changelog/run-the-incident-io-agent-in-your-workflows"
+      },
+      {
+        "title": "Security Thursdays by yisusvii \u2014 2026-12-03",
+        "url": "https://yisusvii.github.io/posts/security-thursdays-2026-12-03/"
+      }
+    ],
+    "content": "<h2>What happened</h2>\n<p>incident.io published a December 1, 2026 changelog entry titled \u201cThe side quest that freed 10% of our database.\u201d The same release also listed fixes for on-call scheduling, escalation acknowledgements, Slack group synchronization, and mobile notification controls.</p>\n<p>The notable detail is the scale: a side investigation reduced database usage by 10%. The available report identifies the outcome but does not provide enough technical detail to name the exact tables, queries, database engine, or retention policy involved.</p>\n<h2>The technical lesson</h2>\n<p>A database can accumulate storage that is valid from the application\u2019s point of view but no longer useful operationally. Common examples include historical incident events, duplicate state transitions, old synchronization records, expired notification attempts, and indexes that remain after access patterns change.</p>\n<p>The important engineering distinction is between logical data volume and physical database size. Deleting rows may not immediately return disk space. Space can remain inside table files, indexes, write-ahead logs, snapshots, or managed-storage allocation until compaction, vacuuming, table rewrites, or provider-specific reclamation occurs.</p>\n<h2>The catch</h2>\n<p>The changelog headline does not establish that the reduction came from one SQL statement or one faulty feature. It describes a side quest, not a postmortem with a reproducible procedure. Engineers should therefore treat the 10% figure as a reported result, not as a promised result for another system.</p>\n<p>Cleanup can also remove evidence needed during debugging. Incident systems often contain the timeline required to explain an outage. Retention changes need an explicit policy, a deletion audit trail, and a tested restore path.</p>\n<ul>\n<li>Measure table and index size separately.</li>\n<li>Track retention by data type, not only by total database size.</li>\n<li>Test cleanup jobs against recovery, audit, and incident-investigation requirements.</li>\n<li>Check whether deletion reduces allocated storage or only makes internal pages reusable.</li>\n</ul>\n<h2>What to do in your own system</h2>\n<p>Start with a storage inventory. Rank tables and indexes by bytes, growth rate, and age of the oldest records. Compare those numbers with product requirements and compliance rules.</p>\n<p>Then make retention executable. Add scheduled deletion or archival jobs, alert when they fail, and test them on a copy of production data. Record how the database reclaims space so that capacity planning reflects actual behavior rather than row counts alone.</p>\n<p>For engineers, the career lesson is practical: capacity work is often hidden in ordinary product maintenance. A small investigation can produce a large reliability improvement when it connects application semantics with storage internals.</p>\n<h2>Takeaways</h2>\n<ul>\n<li>Inventory database bytes by table and index before changing retention.</li>\n<li>Define retention rules for operational history and test restore behavior.</li>\n<li>Measure physical storage reclamation after cleanup, not only deleted-row counts.</li>\n<li>Treat capacity investigations as reliability work, not housekeeping.</li>\n</ul>\n<h2>Sources</h2>\n<ul>\n<li><a href=\"https://incident.io/changelog/run-the-incident-io-agent-in-your-workflows\" target=\"_blank\" rel=\"noopener\">Run the incident.io agent in your workflows</a> \u2014 incident.io</li>\n<li><a href=\"https://yisusvii.github.io/posts/security-thursdays-2026-12-03/\" target=\"_blank\" rel=\"noopener\">Security Thursdays by yisusvii \u2014 2026-12-03</a> \u2014 yisusvii.github.io</li>\n</ul>"
+  },
+  {
     "id": 149,
     "title": "Pydantic Pax adds resumable sessions to terminal coding agents",
     "excerpt": "Pydantic released Pax, a terminal coding agent built on its Harness SDK, on November 25, 2026. Its notable engineering feature is session resumption, which lets an interrupted Claude Code session continue later instead of restarting from an empty context.",
@@ -808,35 +895,6 @@
       }
     ],
     "content": "<h2>What happened</h2>\n<p>A Linux kernel vulnerability, CVE-2026-98432, was published on October 27 with a reported CVSS score of 9.8. The flaw was described as an IPv4 TCP use-after-free. By November 3, researchers reported scanning activity in the wild.</p>\n<p>The timeline was unusually compressed: publication on October 27, exposure scanning reported on October 30, fixed RHEL kernels on November 1, and Ubuntu fixes on November 3. The scan count was about 2,102,043 MPTCP-reachable hosts on port 443. That number measured exposed hosts, not confirmed vulnerable hosts.</p>\n<h2>The technical bit</h2>\n<p>A use-after-free occurs when code accesses an object after its memory has been released. In kernel networking code, that can turn malformed network traffic into memory corruption in a privileged process. The reported bug involved IPv4 TCP and could lead to remote root access.</p>\n<p>The striking detail was the reported source of the exploit. An unreleased Anthropic model allegedly produced a working remote-root exploit from a single prompt. The result does not mean every Linux host was exploitable. Kernel configuration, distribution patches, reachable services, and the exact vulnerable code path still determine risk.</p>\n<h2>Why the dates matter</h2>\n<p>Security teams often measure patching in days or weeks. This incident compressed the useful window to roughly one week. Public disclosure came first, scanning followed within days, and distribution fixes arrived while exposure was still being measured.</p>\n<p>The scan figure also shows why asset inventory matters. A reachable TCP endpoint is not the same as a vulnerable kernel, but it is a practical starting point for triage. Engineers need to know which machines expose the relevant protocol, which kernels they run, and when each distribution released a fix.</p>\n<h2>What to change in practice</h2>\n<p>Treat high-severity kernel advisories as production incidents when the vulnerable path is remotely reachable. Do not wait for a public exploit to appear before checking fleet exposure.</p>\n<p>Automate the boring parts: collect kernel versions, map hosts to distributions, compare them with vendor fixed versions, and record reboot status. A package update without a reboot may leave the old kernel running.</p>\n<p>For exploit-development claims, separate the facts. The reported model output is evidence that automated exploit assistance is improving, not proof that every generated exploit works against every target. Reproduce only in isolated environments and keep production testing limited to defensive verification.</p>\n<h2>Takeaways</h2>\n<ul>\n<li>Inventory kernel versions and reboot state across every internet-reachable host.</li>\n<li>Treat remote kernel disclosures as incidents when the affected network path is exposed.</li>\n<li>Measure exposure separately from confirmed vulnerability; do not equate open ports with vulnerable machines.</li>\n<li>Keep exploit reproduction isolated and use it to validate defensive controls, not production systems.</li>\n</ul>\n<h2>Sources</h2>\n<ul>\n<li><a href=\"https://utility.community/blog/2026/11/06/utility-ai-weekly-2026-11-06/\" target=\"_blank\" rel=\"noopener\">Utility AI Weekly \u2014 November 6, 2026</a> \u2014 utility.community</li>\n<li><a href=\"https://cyberrecaps.com/news/cybersecurity-news-november-05-2026\" target=\"_blank\" rel=\"noopener\">Daily Cybersecurity News \u2014 November 5, 2026</a> \u2014 cyberrecaps.com</li>\n<li><a href=\"https://www.sans.org/newsletters/newsbites/xxviii-83\" target=\"_blank\" rel=\"noopener\">NewsBites Volume XXVIII \u2014 Issue 83, November 6, 2026</a> \u2014 sans.org</li>\n</ul>"
-  },
-  {
-    "id": 123,
-    "title": "Google\u2019s PLE benchmark puts engineering agents below 50%",
-    "excerpt": "Google released Physical-Engineering\u2019s Last Exam (PLE) on November 3, 2026. It tests agents on 85 long-horizon mechanical, electrical, civil, and structural engineering tasks; every tested frontier model scored below 50% on the private set.",
-    "readTime": "2 min read",
-    "category": "ai",
-    "learningPath": "ai",
-    "difficulty": "Intermediate",
-    "forPersona": [
-      "Developers",
-      "Architects",
-      "Tech leads"
-    ],
-    "uniqueId": "daily-ai-google-s-ple-benchmark-puts-engineering-agents-below-50-1793958283681",
-    "date": "Nov 6, 2026",
-    "dateISO": "2026-11-06T09:44:43Z",
-    "daily": true,
-    "sources": [
-      {
-        "title": "Introducing Physical-Engineering\u2019s Last Exam for agents",
-        "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-physical-engineerings-last-exam-for-agents"
-      },
-      {
-        "title": "Google Open Source Blog, November 2026",
-        "url": "https://opensource.googleblog.com/2026/11/"
-      }
-    ],
-    "content": "<h2>What happened</h2>\n<p>Google and Mercor released PLE as a benchmark and open competition for agents that perform physical-engineering work. The release includes 29 public tasks, grading tools, an evaluation container, and a leaderboard.</p>\n<p>The full benchmark has 85 tasks: 30 mechanical, 27 electrical, 18 civil, and 10 structural. The tasks are intended to measure work that supports real engineering deliverables, rather than isolated question answering.</p>\n<h2>How it works</h2>\n<p>PLE evaluates an agent running inside an agent harness. Google tested 14 frontier models through seven publicly available harnesses: Antigravity, Claude Code, Codex, Hermes, OpenCode, OpenHands, and Pi.</p>\n<p>The public release is designed for local reproduction. An engineer can download the tasks, grading scripts, and evaluation container, run an agent against the public cases, then submit the system for scoring on the private test set. The private evaluation prevents tuning only to the visible examples.</p>\n<h2>The result</h2>\n<p>All tested frontier models scored below 50% on the private test set. The highest-performing model on its native harness reached a mean score of 48.3%.</p>\n<p>That number is useful as a failure baseline. A capable coding agent is not automatically reliable for engineering tasks that require multiple steps, domain constraints, calculations, and a finished artifact. PLE measures the complete trajectory, not just whether a model can answer a technical question.</p>\n<h2>How to use it</h2>\n<p>Run the public tasks before changing your agent architecture. Record the model, harness, tool permissions, prompts, intermediate artifacts, runtime, and final grade. Keep those fixed when comparing retrieval, planning, tool-use, or verification changes.</p>\n<p>Treat the grader as a contract. Add checks for units, required files, numerical tolerances, and domain-specific constraints. Then compare failures by stage: task interpretation, calculation, tool execution, artifact generation, or final validation.</p>\n<p>A minimal evaluation loop can look like this:</p>\n<h2>The catch</h2>\n<p>The public release contains only 29 tasks, while the complete benchmark has 85. Public scores can therefore overstate performance if the agent is tuned to the visible task formats.</p>\n<p>The reported 48.3% result is a mean score for the best model on its native harness, not a guarantee for a particular model, discipline, or task. Harness choice is part of the measurement, so comparisons should keep the harness and tool configuration explicit.</p>\n<ul>\n<li>Download the PLE repository and evaluation container.</li>\n<li>Run a baseline agent on the 29 public tasks.</li>\n<li>Store complete traces and generated artifacts.</li>\n<li>Group failures by discipline and failure stage.</li>\n<li>Change one agent component at a time and rerun the same tasks.</li>\n</ul>\n<pre><code class=\"language-python\">for task in public_tasks:\n    trace = agent.run(task, tools=engineering_tools)\n    result = ple_grader.evaluate(task, trace.artifacts)\n    save(task.id, trace, result)</code></pre>\n<h2>Takeaways</h2>\n<ul>\n<li>Use PLE\u2019s public tasks as a regression suite for engineering agents.</li>\n<li>Measure the full agent trajectory and generated artifact, not only the final answer.</li>\n<li>Keep model, harness, tools, prompts, and grader version fixed during comparisons.</li>\n<li>Add independent checks for units, tolerances, required files, and domain constraints.</li>\n</ul>\n<h2>Sources</h2>\n<ul>\n<li><a href=\"https://cloud.google.com/blog/products/ai-machine-learning/introducing-physical-engineerings-last-exam-for-agents\" target=\"_blank\" rel=\"noopener\">Introducing Physical-Engineering\u2019s Last Exam for agents</a> \u2014 cloud.google.com</li>\n<li><a href=\"https://opensource.googleblog.com/2026/11/\" target=\"_blank\" rel=\"noopener\">Google Open Source Blog, November 2026</a> \u2014 opensource.googleblog.com</li>\n</ul>"
   },
   {
     "id": 122,
