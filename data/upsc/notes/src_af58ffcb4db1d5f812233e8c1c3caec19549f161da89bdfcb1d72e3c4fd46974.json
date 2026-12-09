@@ -1,0 +1,191 @@
+{
+  "anchor": "Sovereign Gold Bond (SGB) Scheme: tenure, interest-linked premature redemption and market-linked val",
+  "argumentsAgainst": [
+    "Premature redemption is not an anytime exit: it is permitted only after the fifth year and on an interest-payment date.",
+    "The redemption amount is linked to gold prices, so the rupee value can fluctuate and may differ from the investor’s acquisition cost."
+  ],
+  "argumentsFor": [
+    "A rule-based redemption window provides an exit route before the normal maturity period.",
+    "Using the simple average of recent closing prices of 999-purity gold provides a specified valuation method rather than an arbitrary price."
+  ],
+  "background": [
+    "The RBI’s SGB framework provides for repayment at the end of eight years and permits premature redemption from the fifth year on interest-payment dates.[1]",
+    "The SGB framework specifies interest at 2.50% per annum on the initial investment, payable half-yearly, with the last interest payable at maturity along with principal.[1]",
+    "The SGB 2019-20 Series VII was issued on December 10, 2019; the relevant fifth-year premature-redemption window is December 10, 2026, an interest-payment date.[P1]"
+  ],
+  "codes": [
+    "GS3.1",
+    "GS3.2"
+  ],
+  "editorialStatus": "draft",
+  "id": "note_af58ffcb4db1d5f812233e8c1c3caec19549f161da89bdfcb1d72e3c4fd46974",
+  "indiaImplications": [
+    "Investors need to distinguish the eight-year maturity from the limited premature-redemption facility; this affects liquidity planning.",
+    "The formula makes redemption value responsive to recent gold-price movements, while the separate interest component continues to matter for total returns.",
+    "For public financial communication, RBI and authorised intermediaries should clearly explain eligibility dates, the reference price and the difference between premature redemption and maturity."
+  ],
+  "mainsPractice": [
+    {
+      "bodyDimensions": [
+        "Explain SGB as a financial instrument combining a government security format with gold-price-linked redemption.",
+        "Discuss the liquidity constraint created by redemption only after the fifth year and on interest-payment dates.",
+        "Assess how a transparent valuation formula supports predictability but does not eliminate market-price risk.",
+        "Conclude with investor-awareness and disclosure measures."
+      ],
+      "conclusionPrompt": "Suggest a balanced policy approach that preserves the scheme’s long-term character while improving investor understanding of exit conditions.",
+      "counterPosition": "Although the rule-based formula improves transparency, it does not guarantee that premature redemption will match the investor’s purchase price or preferred exit timing.",
+      "diagramSuggestion": "Timeline: issue date → fifth year → eligible interest-payment date → eighth-year maturity; add a side box showing the three-day gold-price averaging formula.",
+      "directive": "examine",
+      "introChoices": [
+        "SGBs illustrate how public debt instruments can provide gold-linked exposure without treating premature exit as an unrestricted liquidity facility.",
+        "The RBI’s 2026 clarification on an SGB tranche highlights the importance of tenure, exit windows and valuation rules in retail financial instruments."
+      ],
+      "marks": 15,
+      "skeleton": [
+        "SGBs illustrate how public debt instruments can provide gold-linked exposure without treating premature exit as an unrestricted liquidity facility.",
+        "The RBI’s 2026 clarification on an SGB tranche highlights the importance of tenure, exit windows and valuation rules in retail financial instruments.",
+        "Explain SGB as a financial instrument combining a government security format with gold-price-linked redemption.",
+        "Discuss the liquidity constraint created by redemption only after the fifth year and on interest-payment dates.",
+        "Assess how a transparent valuation formula supports predictability but does not eliminate market-price risk.",
+        "Conclude with investor-awareness and disclosure measures.",
+        "Although the rule-based formula improves transparency, it does not guarantee that premature redemption will match the investor’s purchase price or preferred exit timing.",
+        "Suggest a balanced policy approach that preserves the scheme’s long-term character while improving investor understanding of exit conditions."
+      ],
+      "stem": "Examine the design of premature redemption under the Sovereign Gold Bond Scheme. How does the eligibility rule and valuation formula balance investor exit with the scheme’s long-term character?",
+      "timeMinutes": 11,
+      "wordBudget": 250
+    }
+  ],
+  "officialFacts": [
+    {
+      "cloze": {
+        "answer": "after fifth year from the date of issue of such Gold Bond on the date on which interest is payable",
+        "prompt": "Premature redemption of Gold Bond may be permitted ____."
+      },
+      "evidenceLocator": "officialSummary",
+      "evidenceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64161",
+      "text": "Premature redemption of Gold Bond may be permitted after fifth year from the date of issue of such Gold Bond on the date on which interest is payable.",
+      "verification": "source-backed"
+    },
+    {
+      "cloze": {
+        "answer": "December 10, 2026",
+        "prompt": "The next due date of premature redemption of the above tranche shall be on ____."
+      },
+      "evidenceLocator": "officialSummary",
+      "evidenceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64161",
+      "text": "The next due date of premature redemption of the above tranche shall be on December 10, 2026.",
+      "verification": "source-backed"
+    },
+    {
+      "evidenceLocator": "officialSummary",
+      "evidenceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64161",
+      "text": "The redemption price of SGB shall be based on simple average of closing price of gold of 999 purity of previous three business days from the date of redemption, as published by the India Bullion and Jewellers Association Ltd (IBJA).",
+      "verification": "source-backed"
+    },
+    {
+      "evidenceLocator": "officialSummary",
+      "evidenceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64161",
+      "text": "The redemption price for premature redemption due on December 10, 2026, shall be ₹12,887/- (Rupees Twelve Thousand Eight Hundred and Eighty-Seven Only) per unit of SGB.",
+      "verification": "needs-review"
+    }
+  ],
+  "papers": [
+    "GS3"
+  ],
+  "pocketRead": {
+    "example": {
+      "heading": "Hypothetical illustration: applying the eligibility rule",
+      "text": "Suppose an SGB tranche was issued on a particular date and its fifth anniversary coincided with an interest-payment date. Under the stated rule, premature redemption could be considered on that eligible date, but not simply on any earlier day. Its redemption price would be calculated from the specified three-business-day average of 999-purity gold prices."
+    },
+    "excerpt": "The RBI announced the December 10, 2026 premature-redemption date and ₹12,887-per-unit price for SGB 2019-20 Series VII, using a specified three-day gold-price average.",
+    "question": {
+      "answer": "The rule balances exit and stability by allowing redemption only after five years and on an interest-payment date, while using a published three-day average of 999-purity gold prices. It gives investors a defined exit mechanism but does not remove gold-price or timing risk.",
+      "prompt": "How does the SGB premature-redemption framework balance investor liquidity with valuation transparency and market risk?"
+    },
+    "sections": [
+      {
+        "heading": "RBI fixes the eligible exit date",
+        "paragraphs": [
+          "The Reserve Bank of India stated that premature redemption of SGB 2019-20 Series VII, issued on December 10, 2019, would next be due on December 10, 2026. The underlying rule permits such redemption after the fifth year from issue on the date interest is payable.[P1]"
+        ]
+      },
+      {
+        "heading": "A formula sets the redemption value",
+        "paragraphs": [
+          "The redemption price is based on the simple average of closing prices for 999-purity gold over the previous three business days, as published by the India Bullion and Jewellers Association Ltd. For this tranche, RBI stated a price of ₹12,887 per unit for December 10, 2026.[P1]",
+          "The mechanism gives a defined valuation reference, but it should not be confused with a guaranteed return: the gold-linked amount can vary with market prices, and premature exit is limited to specified dates."
+        ]
+      }
+    ],
+    "title": "RBI announces SGB 2019-20 Series VII premature-redemption price"
+  },
+  "prelimsTraps": [
+    {
+      "correct": true,
+      "explanation": "The official record states that premature redemption may be permitted after the fifth year from issue on the date interest is payable.",
+      "statement": "Under the stated SGB rule, premature redemption may be permitted after the fifth year on an interest-payment date."
+    },
+    {
+      "correct": true,
+      "explanation": "The official record specifies 999-purity gold and the simple average of closing prices for the previous three business days, published by IBJA.",
+      "statement": "SGB premature-redemption pricing uses the simple average of the previous three business days’ closing price of 999-purity gold published by IBJA."
+    },
+    {
+      "correct": false,
+      "explanation": "The official record gives December 10, 2026 as the next due date, not December 9, 2026.",
+      "statement": "The next due date for premature redemption of the cited tranche is December 9, 2026."
+    },
+    {
+      "correct": false,
+      "explanation": "The official record states that premature redemption may be permitted after the fifth year; it does not say redemption is available at any time before maturity.",
+      "statement": "SGB holders can obtain premature redemption on any day after completing five years."
+    }
+  ],
+  "priority": 64,
+  "priorityBand": "strong",
+  "priorityParts": {
+    "anchorFrequency": 45,
+    "debateStrength": 75,
+    "officialWeight": 95,
+    "recencyGap": 50
+  },
+  "priorityProvisional": true,
+  "priorityTreatment": "Full note, all five revisions.",
+  "publishedAt": "2026-12-09T17:35:00Z",
+  "publisherId": "rbi",
+  "publisherName": "Reserve Bank of India",
+  "recallCard": "SGB 2019-20 Series VII, issued on December 10, 2019, has its next premature-redemption date on December 10, 2026. Eligibility begins after year five on an interest-payment date; the price uses the previous three business days’ average closing price of 999-purity gold published by IBJA. The stated price is ₹12,887 per unit.",
+  "reusableAnchors": [],
+  "sourceContentHash": "51b74649938f672333dd0b01934001513be847496254036e8b79ce8a2a166441",
+  "sourceId": "src_af58ffcb4db1d5f812233e8c1c3caec19549f161da89bdfcb1d72e3c4fd46974",
+  "sourceTitle": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VII due on December 10, 2026",
+  "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64161",
+  "staticDefinition": "A Sovereign Gold Bond is a Government of India stock instrument whose redemption value is linked to the price of gold; the RBI framework provides eight-year repayment and permits premature redemption from the fifth year on interest-payment dates.[1]",
+  "use": "Use this issue to show how financial-product design combines a defined maturity, a limited early-exit window and a transparent market-linked valuation formula.",
+  "verification": {
+    "advisory_notes": [
+      "The ₹12,887 per-unit figure is supported by the supplied RBI extract, but its underlying gold-price arithmetic cannot be independently checked from the extract because the three daily closing prices are not provided.",
+      "The phrase “interest-linked premature redemption” is understandable, but “interest-payment-date premature redemption” is more precise because eligibility is tied to those dates, not to the interest rate.",
+      "“Redemption value is linked to the price of gold” is broadly accurate, though the framework uses a specified average of 999-purity gold prices rather than an unspecified spot price.",
+      "The claim that the separate interest component “continues to matter for total returns” is sound analysis, but the note does not discuss taxation or whether interest is included in the quoted redemption price.",
+      "The statement that a transparent formula provides predictability but does not guarantee recovery of the original investment is a valid implication, not a fact stated in the supplied press release.",
+      "The phrase “defined maturity” is acceptable, but the note should distinguish the eight-year contractual maturity from premature redemption, which is an optional facility after year five.",
+      "The GS3.1 and GS3.2 tagging is plausibly relevant through financial instruments, investment and economic development, but the exact code taxonomy is not established in the supplied materials.",
+      "The hypothetical is clearly labelled and logically sound; it should avoid implying that every tranche’s fifth anniversary is itself an interest-payment date."
+    ],
+    "agrees": true,
+    "checkedAt": "2026-12-09T23:00:17Z",
+    "confidence": 0.97,
+    "flagged_claims": [],
+    "noteContentHash": "20400b9a7b7778558944be4b20da0cd62b0a1669ef597c3d842e35515ae7357f",
+    "sourceContentHash": "51b74649938f672333dd0b01934001513be847496254036e8b79ce8a2a166441",
+    "verificationVersion": 2
+  },
+  "wayForward": [
+    "Strengthen investor communication on the distinction between maturity and premature redemption.",
+    "Present the eligible interest-payment dates and the three-business-day pricing formula prominently at the time of subscription and before each eligible exit window.",
+    "Explain clearly that a published valuation formula improves transparency but does not eliminate gold-price risk or guarantee recovery of the original investment."
+  ],
+  "whyInNews": "The Reserve Bank of India announced on December 9, 2026 that premature redemption of SGB 2019-20 Series VII would be due on December 10, 2026. It stated a redemption price of ₹12,887 per unit, calculated from the simple average of 999-purity gold closing prices for December 7–9, 2026, as published by IBJA.[P1]"
+}
