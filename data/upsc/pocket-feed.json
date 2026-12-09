@@ -278,6 +278,77 @@
       }
     },
     {
+      "anchor": "Competition Commission of India (CCI) and merger-control regulation",
+      "codes": [
+        "GS2.7",
+        "GS2.6",
+        "GS3.4"
+      ],
+      "example": {
+        "heading": "Hypothetical illustration",
+        "text": "If a specialised hospital operator acquired a shareholding in a healthcare-services company, the likely public-interest questions would include whether the transaction expands treatment capacity, changes patient choice, affects prices, or creates excessive concentration. These are analytical questions, not findings established by the supplied summary."
+      },
+      "excerpt": "CCI approved a healthcare-sector shareholding acquisition involving HIOPL and Clearmedi; the detailed order, including the reasons and any conditions, will follow.",
+      "id": "news-src_94f4c28f60dbe8901c5a9721d7782423b34fe448201a9505503a73eeab5465e3",
+      "kind": "News brief",
+      "paper": "GS2, GS3",
+      "publicationDateKind": "detected",
+      "publishedAt": "2026-12-08T18:11:30Z",
+      "publishedOn": "2026-12-08",
+      "question": "What can be reasonably concluded from the supplied summary about the CCI decision, and what remains unknown?",
+      "recallAnswer": "CCI’s approval records the reported decision on the proposed combination, but the supplied summary does not disclose the detailed competitive assessment, market definition, or any conditions. Those aspects require the detailed order.",
+      "sections": [
+        {
+          "heading": "The reported combination",
+          "paragraphs": [
+            "On 8 December 2026, CCI approved the acquisition of certain shareholding in Clearmedi Healthcare Private Limited by Hyderabad Institute of Oncology Private Limited, along with related transactions. The source identifies HIOPL as an operator of specialised oncology hospitals and Clearmedi as a healthcare-services provider through hospitals and clinics.",
+            "The consideration structure includes NHPEA V (BVI) Limited, an existing Clearmedi shareholder, acquiring additional compulsorily convertible preference shares in HIOPL. The source identifies NHPEA BVI as Morgan Stanley’s Asia-Pacific-focused private equity arm."
+          ],
+          "sourceRefs": [
+            0
+          ]
+        },
+        {
+          "heading": "Why the detailed order matters",
+          "paragraphs": [
+            "A combination approval is relevant because ownership and investment changes can affect the structure of a market. In healthcare, analytical scrutiny may include patient choice, affordability, quality, access, and the benefits or risks of scale. These are implications for examination analysis, not findings stated in the official summary.",
+            "The source expressly states that a detailed CCI order will follow. Consequently, the summary alone does not establish the relevant market, the Commission’s reasoning, the competitive effects, or whether any conditions were imposed."
+          ]
+        }
+      ],
+      "sourceContentHash": "a16d81cca1263cf7ef934a08b059a567a8ee3e02145cb409517f669006dab474",
+      "sourceId": "src_94f4c28f60dbe8901c5a9721d7782423b34fe448201a9505503a73eeab5465e3",
+      "sources": [
+        {
+          "label": "Press Information Bureau",
+          "note": "CCI approves acquisition of certain shareholding in Clearmedi Healthcare Private Limited by Hyderabad Institute of Oncology Private Limited and related transactions. Listed 2026-12-08.",
+          "url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2347191"
+        }
+      ],
+      "subject": "Polity & governance",
+      "takeaway": "On 8 December 2026, CCI approved HIOPL’s acquisition of certain Clearmedi shareholding and related transactions involving NHPEA BVI’s additional compulsorily convertible preference shares in HIOPL. HIOPL runs specialised oncology hospitals; Clearmedi provides hospital and clinic services. The detailed order remains pending.",
+      "title": "CCI approves reported healthcare-sector shareholding acquisition",
+      "verification": {
+        "advisory_notes": [
+          "The note’s “On 8 December 2026” date is supported by the PIB extract, but the embedded publishedAt metadata should not independently establish that date.",
+          "The static definition of CCI’s combination function is accurate in substance, but the supplied extract does not state the statutory provisions; cite the Competition Act or CCI materials when retaining it.",
+          "Claims about patient choice, affordability, quality, access, concentration and efficiencies are analytical implications, not findings in the PIB release; the note generally labels them appropriately.",
+          "“Private investment and consolidation may support expansion or operational integration” is a plausible analytical possibility, not an established outcome of this transaction.",
+          "“Maintain regulatory oversight” and the proposed market-assessment framework are sound recommendations, but they should remain clearly identified as analysis rather than consequences of the approval.",
+          "The headline, deck, recall card and pocket-read accurately describe the reported transaction; the pocket-read’s “ownership and investment changes can affect market structure” is general explanatory framing.",
+          "The hypothetical hospital-acquisition example is clearly labelled and does not present a real event; its listed questions are reasonable analytical illustrations.",
+          "The proposed GS2.7, GS2.6 and GS3.4 tagging is broadly defensible for competition regulation, regulation of economic activity and healthcare-sector implications, though the note should keep healthcare consolidation as an application rather "
+        ],
+        "agrees": true,
+        "checkedAt": "2026-12-09T03:42:51Z",
+        "confidence": 0.97,
+        "flagged_claims": [],
+        "noteContentHash": "646b25ca0fd5f69bb68befa7132d93cb6ff1bdc7857f4ff52dad7d641cccdd79",
+        "sourceContentHash": "a16d81cca1263cf7ef934a08b059a567a8ee3e02145cb409517f669006dab474",
+        "verificationVersion": 2
+      }
+    },
+    {
       "anchor": "GS1.5 Indian society: role of women; GS2.6 social sector and youth empowerment; ESSAY.B socio-econom",
       "codes": [
         "GS1.5",
@@ -5345,7 +5416,7 @@
       }
     }
   ],
-  "generatedAt": "2026-12-08T23:42:01Z",
-  "revision": "1a2892a4f7c2679194a3573afe4fe5fde8d15caf648a7b6a6f09587e7796dc78",
+  "generatedAt": "2026-12-09T03:44:04Z",
+  "revision": "188c2ccddeac25962b77ec85fc78a567c868b79f376204397d82133f37349326",
   "version": 1
 }
