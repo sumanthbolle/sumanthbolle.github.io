@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T11:10:22Z",
-  "itemCount": 31,
+  "generatedAt": "2026-12-10T14:21:42Z",
+  "itemCount": 32,
   "items": [
     {
       "anchor": "GS3.8 Internal security: external state and non-state actors; GS3.7 Disaster and disaster management",
@@ -3468,6 +3468,204 @@
         "flagged_claims": [
           "Verification was unavailable; retry before publishing"
         ]
+      }
+    },
+    {
+      "anchor": "GS2.5 Governance: transparency, accountability and e-governance; GS2.7 Statutory and regulatory bodi",
+      "checkedAt": "2026-12-10T14:21:42Z",
+      "codes": [
+        "GS2.5",
+        "GS2.7",
+        "GS3.1"
+      ],
+      "error": "",
+      "issue": {
+        "body": "Primary enrichment for `src_e7035c4fe92e5656effb85d455b49b6878b9b24747e9a143813611acce46e3be` was held out of the publish path.\n\n- **agrees:** False\n- **confidence:** 0.97\n- **checked at:** 2026-12-10T14:21:42Z\n\nFlagged claims:\n- The proposed code “GS3.1” is a wrong or insufficiently supported syllabus tag for this primarily governance, statutory-body and labour-administration issue.\n- The prelims statement “Portal submissions are automatically accepted without EPFO verification” is marked correct, but it contradicts the explanation and source: EPFO examines and verifies submissions, so the statement is false and should b\n\nInspect `data/upsc/needs-review.json`. The official source record stays visible.",
+        "labels": [
+          "upsc-needs-review"
+        ],
+        "sourceId": "src_e7035c4fe92e5656effb85d455b49b6878b9b24747e9a143813611acce46e3be",
+        "title": "Needs review: src_e7035c4fe92e5656effb85d455b49b6878b9b24747e9a143813611acce46e3be verification disagreed"
+      },
+      "note": {
+        "anchor": "GS2.5 Governance: transparency, accountability and e-governance; GS2.7 Statutory and regulatory bodi",
+        "argumentsAgainst": [
+          "Online response may not by itself secure timely remittance of provident-fund contributions.",
+          "A facilitative portal requires effective verification and follow-up enforcement to prevent explanations from becoming a substitute for compliance.",
+          "Digital access and document-upload requirements may exclude or burden smaller establishments with limited capacity."
+        ],
+        "argumentsFor": [
+          "Creates a structured digital channel for employers to explain non-compliance before or alongside enforcement action.",
+          "Can help distinguish genuine operational difficulties from cases requiring stronger compliance action.",
+          "Time-stamped, establishment-linked responses and record verification can improve transparency and administrative targeting.",
+          "SMS and WhatsApp communication can make compliance nudges more accessible."
+        ],
+        "background": [
+          "EPFO compliance monitoring involves establishments filing Electronic Challan-cum-Returns and remitting provident-fund contributions for a wage month.",
+          "A compliance nudge is a reminder of an employer’s statutory obligation and an opportunity for voluntary compliance before enforcement proceedings.",
+          "The portal’s mechanism links an employer’s response to the relevant establishment and compliance nudge, after which EPFO examines the response against its records."
+        ],
+        "codes": [
+          "GS2.5",
+          "GS2.7",
+          "GS3.1"
+        ],
+        "editorialStatus": "draft",
+        "id": "note_e7035c4fe92e5656effb85d455b49b6878b9b24747e9a143813611acce46e3be",
+        "indiaImplications": [
+          "May improve protection of workers’ provident-fund interests by enabling earlier identification of unpaid or disputed contributions.",
+          "Supports proportionate enforcement by separating cases needing clarification from cases requiring further action.",
+          "Strengthens digital governance in labour administration through online submissions, supporting documents and status updates.",
+          "The stated continuation of interest and damages for delayed remittance preserves the deterrent dimension of compliance."
+        ],
+        "mainsPractice": [
+          {
+            "bodyDimensions": [
+              "Explain the EPFO portal’s role in voluntary compliance and grievance resolution.",
+              "Analyse transparency, verification, targeted enforcement and worker social-security protection.",
+              "Discuss limitations: digital exclusion, false explanations, delayed action and the need for audit trails.",
+              "Suggest time-bound verification, worker-facing status visibility, escalation and risk-based inspection."
+            ],
+            "conclusionPrompt": "Conclude by linking facilitative digital governance with credible enforcement and uninterrupted social-security protection.",
+            "counterPosition": "A purely facilitative approach may weaken deterrence if responses are accepted without prompt verification and recovery action.",
+            "diagramSuggestion": "Nudge → employer response/evidence → EPFO verification → voluntary correction or targeted enforcement → worker contribution protection.",
+            "directive": "examine",
+            "introChoices": [
+              "EPFO’s response portal illustrates how e-governance can convert a compliance notice into a traceable opportunity for correction.",
+              "Labour-law compliance requires both administrative facilitation and credible enforcement; the portal attempts to connect the two."
+            ],
+            "marks": 10,
+            "skeleton": [
+              "EPFO’s response portal illustrates how e-governance can convert a compliance notice into a traceable opportunity for correction.",
+              "Labour-law compliance requires both administrative facilitation and credible enforcement; the portal attempts to connect the two.",
+              "Explain the EPFO portal’s role in voluntary compliance and grievance resolution.",
+              "Analyse transparency, verification, targeted enforcement and worker social-security protection.",
+              "Discuss limitations: digital exclusion, false explanations, delayed action and the need for audit trails.",
+              "Suggest time-bound verification, worker-facing status visibility, escalation and risk-based inspection.",
+              "A purely facilitative approach may weaken deterrence if responses are accepted without prompt verification and recovery action.",
+              "Conclude by linking facilitative digital governance with credible enforcement and uninterrupted social-security protection."
+            ],
+            "stem": "Examine how EPFO’s Non-Compliance Alert Response portal can improve labour-law compliance while safeguarding the deterrent role of enforcement.",
+            "timeMinutes": 7,
+            "wordBudget": 150
+          }
+        ],
+        "officialFacts": [
+          {
+            "evidenceLocator": "officialSummary",
+            "evidenceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2347883",
+            "text": "EPFO has now launched a dedicated Non-Compliance Alert Response portal, enabling employers to submit online responses to compliance nudges issued by EPFO regarding non-filing of ECRs and non-remittance of provident fund contributions.",
+            "verification": "needs-review"
+          }
+        ],
+        "papers": [
+          "GS2",
+          "GS3"
+        ],
+        "pocketRead": {
+          "example": {
+            "heading": "Illustration: linking explanation with verification",
+            "text": "Suppose an establishment receives a compliance nudge and states that payment was already made. Under the portal’s described design, it can furnish the Transaction Reference Number; EPFO can then examine the response against its records. This is only a hypothetical illustration, not a reported case."
+          },
+          "excerpt": "EPFO’s new portal lets employers respond online to compliance nudges, supporting voluntary correction while retaining verification and enforcement.",
+          "question": {
+            "answer": "It can improve compliance by creating a traceable channel for explanations, evidence and status updates, while EPFO verifies submissions and retains enforcement for unresolved cases.",
+            "prompt": "How can a digital response portal balance facilitation with enforcement in provident-fund compliance?"
+          },
+          "sections": [
+            {
+              "heading": "What changed",
+              "paragraphs": [
+                "On 10 December 2026, EPFO launched a dedicated Non-Compliance Alert Response portal for employer responses to compliance nudges concerning non-filing of ECRs or non-remittance of provident-fund contributions."
+              ]
+            },
+            {
+              "heading": "How the mechanism works",
+              "paragraphs": [
+                "Employers can submit explanations, supporting documents and compliance updates through the Establishment Portal. The response is time-stamped and linked to the establishment and relevant nudge; EPFO examines it against its records.",
+                "The portal can receive confirmation of remittance with a Transaction Reference Number, acknowledgement of outstanding dues with a proposed payment date, or explanations such as closure, insolvency, employee transfer, another EPF code, merger, partial payment, wage disputes or technical difficulties."
+              ]
+            },
+            {
+              "heading": "What it does not change",
+              "paragraphs": [
+                "The initiative facilitates voluntary compliance and more targeted enforcement, but it does not erase statutory consequences: the release states that interest and damages for delayed remittance continue to apply according to law."
+              ]
+            }
+          ],
+          "title": "EPFO creates an online response channel for provident-fund compliance nudges"
+        },
+        "prelimsTraps": [
+          {
+            "correct": true,
+            "explanation": "The official release states that the portal enables employers to submit online responses to nudges concerning non-filing of ECRs and non-remittance of provident-fund contributions.",
+            "statement": "The portal enables employers to respond online to EPFO compliance nudges."
+          },
+          {
+            "correct": true,
+            "explanation": "The release states that responses are time-stamped and linked to the concerned establishment and corresponding compliance nudge.",
+            "statement": "Each response is time-stamped and linked to the establishment and relevant compliance nudge."
+          },
+          {
+            "correct": true,
+            "explanation": "The release says EPFO will examine responses and verify the information furnished against its records.",
+            "statement": "Portal submissions are automatically accepted without EPFO verification."
+          },
+          {
+            "correct": false,
+            "explanation": "The release states that statutory provisions relating to interest and damages for delayed remittance continue to apply.",
+            "statement": "The portal waives interest and damages for delayed provident-fund remittance."
+          }
+        ],
+        "priority": 71,
+        "priorityBand": "strong",
+        "priorityParts": {
+          "anchorFrequency": 80,
+          "debateStrength": 75,
+          "officialWeight": 95,
+          "recencyGap": 25
+        },
+        "priorityProvisional": true,
+        "priorityTreatment": "Full note, all five revisions.",
+        "publishedAt": "2026-12-10T14:21:37Z",
+        "publisherId": "pib",
+        "publisherName": "Press Information Bureau",
+        "recallCard": "On 10 December 2026, EPFO launched a Non-Compliance Alert Response portal. Employers can explain non-filing of ECRs or non-remittance, submit evidence and update status. EPFO verifies responses against records; interest and damages for delayed remittance continue under law.",
+        "reusableAnchors": [],
+        "sourceContentHash": "6e7de3ca47f7e02c861300f1ac44e1fa4f835a519441b8444af4bcf6ad544068",
+        "sourceId": "src_e7035c4fe92e5656effb85d455b49b6878b9b24747e9a143813611acce46e3be",
+        "sourceTitle": "EPFO Launches Non-Compliance Alert Response portal: Employers Can Now Respond Online to Non-Compliance alert/nudges",
+        "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2347883",
+        "staticDefinition": "The Employees’ Provident Fund Organisation (EPFO) is the statutory social-security institution responsible for administering provident-fund-related services and compliance processes. In this issue, its digital mechanism links employer responses to compliance nudges with establishment records for verification. The suppl",
+        "use": "Use as an example of responsive e-governance in labour administration: a digital system can offer an opportunity for voluntary correction while preserving record-based verification and enforcement.",
+        "wayForward": [
+          "Set clear timelines for EPFO verification and escalation of unresolved cases.",
+          "Use risk-based follow-up so repeated or unsupported explanations receive stronger scrutiny.",
+          "Provide accessible assistance and alternative channels for establishments facing digital or technical barriers.",
+          "Maintain auditable records linking nudges, submissions, evidence, decisions and recovery action."
+        ],
+        "whyInNews": "On 10 December 2026, EPFO launched a dedicated Non-Compliance Alert Response portal. It allows employers to respond online to compliance nudges relating to non-filing of Electronic Challan-cum-Returns or non-remittance of provident-fund contributions. EPFO will examine responses against its records, while statutory int"
+      },
+      "sourceId": "src_e7035c4fe92e5656effb85d455b49b6878b9b24747e9a143813611acce46e3be",
+      "status": "disagreed",
+      "verification": {
+        "advisory_notes": [
+          "The claim that EPFO is a “statutory social-security institution” is supportable, but the supplied release itself does not establish that background; retain it as contextual background.",
+          "“Grievance resolution” is a reasonable analytical implication, but the release specifically describes compliance responses and resolution of affected cases, not a general grievance-redress mechanism.",
+          "“Worker-facing status visibility” is a forward-looking recommendation, not a feature reported in the release; its inclusion is appropriate if clearly framed as a suggestion.",
+          "The proposed GS2.5 governance/e-governance anchor is relevant because the portal concerns digital compliance administration, transparency and accountability.",
+          "GS2.7 is broadly relevant because EPFO operates within the statutory provident-fund framework, but the portal itself is not a new statutory or regulatory body; avoid implying institutional creation.",
+          "GS3.1 is not clearly justified from the supplied tagging scheme unless it denotes labour, employment or economic administration; GS2 alone is the safer primary classification.",
+          "The phrase “uninterrupted social-security protection” is aspirational and stronger than the release’s narrower claim about helping address affected member contributions.",
+          "The hypothetical Transaction Reference Number example is correctly labelled as an illustration and accurately reflects the mechanism described in the release."
+        ],
+        "agrees": false,
+        "confidence": 0.97,
+        "flagged_claims": [
+          "The proposed code “GS3.1” is a wrong or insufficiently supported syllabus tag for this primarily governance, statutory-body and labour-administration issue.",
+          "The prelims statement “Portal submissions are automatically accepted without EPFO verification” is marked correct, but it contradicts the explanation and source: EPFO examines and verifies submissions, so the statement is false and should b"
+        ],
+        "verificationVersion": 2
       }
     },
     {
